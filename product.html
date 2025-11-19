@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce | Products</title>
+    <style>
+        body { font-family: Arial; background: #eef2ff; margin: 0; }
+        header { background: #007bff; padding: 20px; color: white; text-align: center; }
+        nav { background: #0056b3; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 20px; font-weight: bold; text-decoration: none; }
+
+        .products { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+        .box {
+            width: 250px;
+            padding: 15px;
+            margin: 12px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px gray;
+        }
+        .box img { width: 200px; height: 200px; }
+        button {
+            background: #007bff; color: white;
+            padding: 10px 20px;
+            border: none; border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Products</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<h2 style="text-align:center;" id="title"></h2>
+
+<div class="products" id="product-list"></div>
+
+<script>
+let category = localStorage.getItem("category");
+
+document.getElementById("title").innerHTML = "Showing: " + category;
+
+let products = {
+    "Watches": [
+        {name: "Titan Smart Watch", price: 2999, img: "https://m.media-amazon.com/images/I/71ICuH2p9dL._SL1500_.jpg"},
+        {name: "Fossil Gen 6", price: 8999, img: "https://m.media-amazon.com/images/I/71wnsWf3-rL._SL1500_.jpg"}
+    ],
+    "Mobiles": [
+        {name: "Samsung Galaxy S21", price: 37999, img: "https://m.media-amazon.com/images/I/716pi7v2uFL._SL1500_.jpg"},
+        {name: "iPhone 14", price: 67999, img: "https://m.media-amazon.com/images/I/61cwywLZR-L._SL1500_.jpg"}
+    ],
+    "Shoes": [
+        {name: "Nike Air Max", price: 4999, img: "https://m.media-amazon.com/images/I/71o8Q5XJS5L._SL1500_.jpg"},
+        {name: "Adidas Runner", price: 3499, img: "https://m.media-amazon.com/images/I/61KcQ8LQu-L._SL1500_.jpg"}
+    ],
+    "Headphones": [
+        {name: "Sony WH-1000XM5", price: 25999, img: "https://m.media-amazon.com/images/I/61+gYb8eoPL._SL1500_.jpg"},
+        {name: "Boat 550 Headphones", price: 1999, img: "https://m.media-amazon.com/images/I/61dMEBPARYL._SL1500_.jpg"}
+    ]
+};
+
+let list = products[category];
+
+list.forEach(p => {
+    document.getElementById("product-list").innerHTML += `
+        <div class="box">
+            <img src="${p.img}">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button onclick='addToCart("${p.name}", ${p.price}, "${p.img}")'>Add to Cart</button>
+        </div>`;
+});
+
+function addToCart(n, p, i) {
+    let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    cart.push({name:n, price:p, img:i});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to Cart!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce | Cart</title>
+    <style>
+        body { font-family: Arial; background: #f8f8f8; margin: 0; }
+        header { background: #007bff; padding: 20px; color: white; text-align: center; }
+        nav { background: #0056b3; padding: 10px; text-align: center; }
+        nav a { color: white; margin: 20px; font-weight: bold; text-decoration: none; }
+
+        .cart-item {
+            display: flex;
+            background: white;
+            margin: 15px auto;
+            padding: 15px;
+            width: 80%;
+            box-shadow: 0 0 10px gray;
+            border-radius: 10px;
+        }
+        .cart-item img { width: 150px; }
+        .details { padding: 20px; }
+        .total { text-align: center; font-size: 24px; margin: 20px; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Your Cart</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<div id="cart-area"></div>
+
+<h2 class="total">Total: ₹<span id="total">0</span></h2>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+let total = 0;
+
+cart.forEach(item => {
+    total += item.price;
+    document.getElementById("cart-area").innerHTML += `
+        <div class="cart-item">
+            <img src="${item.img}">
+            <div class="details">
+                <h3>${item.name}</h3>
+                <p>₹${item.price}</p>
+            </div>
+        </div>
+    `;
+});
+
+document.getElementById("total").innerText = total;
+</script>
+
+</body>
+</html>
